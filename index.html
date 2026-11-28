@@ -1495,6 +1495,7 @@ body.deck .settings input[type=range]{height:32px}
   const status=t=>{ $('#bandStatus').textContent=t; };
 
   function joinBase(){
+    if(window.RC_JOIN_BASE) return window.RC_JOIN_BASE;   // set by the Riffcaster Box: the TV runs on localhost, phones need the box's LAN address
     if(/^https?:$/.test(location.protocol)) return location.origin+location.pathname;
     return store.get('bandBase','');
   }
